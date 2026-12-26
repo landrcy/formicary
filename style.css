@@ -1,0 +1,421 @@
+/* FORMICARY — Sage & Terracotta Storybook Gouache Terrarium UI */
+
+:root {
+  --bg: #e7ebe0;
+  --panel: #f6f4ec;
+  --earth: #472e21;
+  --earth-dark: #2c1b14;
+  --terracotta: #b95335;
+  --sage: #6e9468;
+  --sage-soft: #d7e4d3;
+  --amber: #d99b32;
+  --ink: #2a211b;
+  --ink-soft: #6a5a4d;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #dde6d8 0%, #e7dfd1 100%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.terrarium-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100dvh;
+}
+
+.ter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: var(--panel);
+  border: 1.5px solid rgba(71, 46, 33, 0.28);
+  border-radius: 12px;
+  padding: 7px 12px;
+  box-shadow: 0 4px 14px rgba(44, 27, 20, 0.08);
+}
+
+.ter-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--earth);
+  cursor: pointer;
+  padding: 0;
+}
+
+.leaf-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px 10px 2px 10px;
+  background: linear-gradient(135deg, var(--sage) 0%, #4b7048 100%);
+  display: inline-block;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+}
+
+.day-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--sage-soft);
+  color: #355233;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.ter-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ece7da;
+  border: 1px solid rgba(71, 46, 33, 0.18);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+.stat-pill .lbl {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.stat-pill strong {
+  font-family: var(--font-mono);
+  color: var(--earth);
+}
+
+.ter-btn {
+  border: 1.4px solid rgba(71, 46, 33, 0.3);
+  background: #fffdf8;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.ter-btn:hover {
+  border-color: var(--terracotta);
+}
+
+.ter-btn.is-active {
+  background: var(--earth);
+  color: #f9f3e6;
+  border-color: var(--earth);
+}
+
+.ter-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+/* Main Glass Terrarium */
+.glass-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+
+.glass-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 740;
+  max-height: 74dvh;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 3px solid var(--earth);
+  overflow: hidden;
+  background: var(--earth-dark);
+  box-shadow: 0 12px 28px rgba(44, 27, 20, 0.22);
+  touch-action: none;
+  user-select: none;
+}
+
+#colony-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.colony-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+  background: rgba(246, 244, 236, 0.96);
+  border: 1.5px solid var(--earth);
+  border-left: 5px solid var(--sage);
+  border-radius: 9px;
+  padding: 7px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(44, 27, 20, 0.22);
+}
+
+.toast-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--terracotta);
+}
+
+.toast-msg {
+  font-size: 13.5px;
+  color: var(--earth-dark);
+}
+
+/* Cover Overlay */
+.cover-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(44, 27, 20, 0.52);
+  backdrop-filter: blur(2.5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.cover-card {
+  max-width: 500px;
+  width: 100%;
+  background: var(--panel);
+  border: 2px solid var(--earth);
+  border-radius: 14px;
+  padding: 24px 26px 20px;
+  text-align: center;
+  box-shadow: 0 18px 44px rgba(24, 14, 10, 0.42);
+}
+
+.cover-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--terracotta);
+}
+
+.cover-logo {
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 5.8vw, 46px);
+  color: var(--earth);
+}
+
+.cover-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b7048;
+  letter-spacing: 0.04em;
+}
+
+.cover-copy {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.cover-cta {
+  background: linear-gradient(180deg, #c65f40 0%, #a54328 100%);
+  color: #fffaf0;
+  border: 1.5px solid #7d2f1a;
+  border-radius: 9px;
+  padding: 11px 22px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(165, 67, 40, 0.3);
+  margin-bottom: 14px;
+}
+
+.cover-cta:hover {
+  filter: brightness(1.05);
+}
+
+.cover-hints {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* Bottom Tool Dock */
+.dock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: var(--panel);
+  border: 1.5px solid rgba(71, 46, 33, 0.28);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #efeae0;
+  border: 1.4px solid rgba(71, 46, 33, 0.24);
+  border-radius: 8px;
+  padding: 5px 10px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool-chip.is-active {
+  background: var(--earth);
+  color: #faf4e6;
+  border-color: var(--earth);
+}
+
+.tool-chip kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.sw-dig { background: #332018; }
+.sw-soil { background: #88543d; }
+.sw-forage { background: #f2c567; }
+.sw-alarm { background: #d64f42; }
+.sw-chamber { background: #9cc49b; }
+.sw-feast { background: #c84b3c; }
+
+.chamber-and-hatch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ter-select {
+  background: #fffdf8;
+  color: var(--ink);
+  border: 1.4px solid rgba(71, 46, 33, 0.3);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hatch-btn {
+  background: var(--sage);
+  color: #fffdf8;
+  border: 1.4px solid #4d6e48;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hatch-btn.is-soldier {
+  background: var(--terracotta);
+  border-color: #87351e;
+}
+
+.hatch-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .terrarium-shell {
+    padding: 6px 8px 10px;
+  }
+  .ter-btn kbd,
+  .tool-chip kbd {
+    display: none;
+  }
+  .cover-card {
+    padding: 18px 16px;
+  }
+  .tool-chip {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+}

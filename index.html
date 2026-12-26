@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FORMICARY — Subterranean Ant Colony &amp; Pheromone Ecology</title>
+  <meta name="description" content="Carve underground tunnels, paint golden forage & crimson alarm pheromone trails, cultivate Atta leafcutter fungus gardens, and grow a living storybook ant colony." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23593b2a'/%3E%3Crect width='32' height='10' rx='4' fill='%2384a977'/%3E%3Cellipse cx='12' cy='21' rx='5' ry='3.5' fill='%23e6ac44'/%3E%3Ccircle cx='18.5' cy='21' r='2.5' fill='%23d67449'/%3E%3Ccircle cx='22.5' cy='20.5' r='2.3' fill='%23b95335'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="terrarium-shell">
+    <!-- Top Botanical Terrarium Bar -->
+    <header class="ter-header">
+      <div class="ter-brand">
+        <button type="button" class="brand-btn" id="btn-title" title="Return to Cover">
+          <span class="leaf-dot" aria-hidden="true"></span>
+          <span class="brand-name">FORMICARY</span>
+        </button>
+        <span class="day-pill" id="hud-day">DAY 1 · SUNNY</span>
+      </div>
+
+      <div class="ter-stats">
+        <div class="stat-pill"><span class="lbl">Ants</span><strong id="hud-ants">16 / 32</strong></div>
+        <div class="stat-pill"><span class="lbl">Nectar</span><strong id="hud-food">34</strong></div>
+        <div class="stat-pill"><span class="lbl">Goals</span><strong id="hud-goals">0 / 5</strong></div>
+
+        <button type="button" class="ter-btn" id="btn-pher" title="Toggle Pheromone Vision (P)" aria-pressed="false">
+          Scent Lens <kbd>P</kbd>
+        </button>
+        <button type="button" class="ter-btn" id="btn-speed" title="Toggle 1x / 2x Speed">1×</button>
+        <button type="button" class="ter-btn" id="btn-reset" title="New Colony (R)">Reset <kbd>R</kbd></button>
+        <button type="button" class="ter-btn" id="btn-mute" title="Mute Audio (M)" aria-pressed="false">Sound</button>
+      </div>
+    </header>
+
+    <!-- Main Cross-Section Terrarium Glass -->
+    <main class="glass-stage">
+      <div class="glass-frame" id="glass-frame">
+        <canvas id="colony-canvas" width="1200" height="740" aria-label="Living underground ant colony cross-section"></canvas>
+
+        <!-- Toast Notification -->
+        <div class="colony-toast is-hidden" id="colony-toast" role="status" aria-live="polite">
+          <span class="toast-kicker" id="toast-kicker">MILESTONE</span>
+          <strong class="toast-msg" id="toast-msg">First Harvest</strong>
+        </div>
+
+        <!-- Storybook Title Overlay -->
+        <div class="cover-veil" id="title-overlay">
+          <div class="cover-card">
+            <span class="cover-eyebrow">TWO WEEK AI GAME JAM · ENTRY IV</span>
+            <h1 class="cover-logo">FORMICARY</h1>
+            <p class="cover-sub">Ant Colony Pheromone Ecology &amp; Subterranean Terrarium</p>
+            <p class="cover-copy">
+              Carve winding burrows through terracotta loam, uncover buried amber nectar, paint golden <strong>Forage Trails</strong> to steer living stigmergic workers, cultivate <strong>Atta Fungus Gardens</strong>, and rally soldiers against meadow predators.
+            </p>
+            <button type="button" class="cover-cta" id="btn-enter">Open the Terrarium</button>
+            <div class="cover-hints">
+              <span><strong>1–6</strong> Tools</span>
+              <span><strong>P</strong> Pheromone Lens</span>
+              <span><strong>Q / E</strong> Hatch Worker / Soldier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Tool & Chamber Dock -->
+      <footer class="dock-bar">
+        <div class="tool-group" role="group" aria-label="Colony architect tools">
+          <button type="button" class="tool-chip is-active" data-tool="dig"><span class="sw sw-dig"></span>Carve <kbd>1</kbd></button>
+          <button type="button" class="tool-chip" data-tool="soil"><span class="sw sw-soil"></span>Pack Soil <kbd>2</kbd></button>
+          <button type="button" class="tool-chip" data-tool="forage"><span class="sw sw-forage"></span>Forage Scent <kbd>3</kbd></button>
+          <button type="button" class="tool-chip" data-tool="alarm"><span class="sw sw-alarm"></span>Alarm Scent <kbd>4</kbd></button>
+          <button type="button" class="tool-chip" data-tool="chamber"><span class="sw sw-chamber"></span>Chamber <kbd>5</kbd></button>
+          <button type="button" class="tool-chip" data-tool="feast"><span class="sw sw-feast"></span>Drop Berry <kbd>6</kbd></button>
+        </div>
+
+        <div class="chamber-and-hatch">
+          <select id="chamber-select" class="ter-select" aria-label="Chamber Type">
+            <option value="fungus">Fungus Garden (22)</option>
+            <option value="nursery">Brood Nursery (18)</option>
+            <option value="granary">Amber Granary (20)</option>
+          </select>
+
+          <button type="button" class="hatch-btn" id="btn-worker" title="Hatch Worker Ant (8 Nectar, Q)">+ Worker (8)</button>
+          <button type="button" class="hatch-btn is-soldier" id="btn-soldier" title="Hatch Soldier Ant (14 Nectar, E)">+ Soldier (14)</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
